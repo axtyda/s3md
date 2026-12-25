@@ -70,6 +70,7 @@ def write_markdown_articles(
         title = (art.get("title") or "Untitled").strip()
         article_url = (art.get("html_url") or "").strip()
         article_id = art.get("id")
+        updated_at = (art.get("updated_at") or "").strip()
         body_md = html_to_markdown(art.get("body") or "")
 
         base_slug = slugify(title)
@@ -78,19 +79,21 @@ def write_markdown_articles(
             filename = f"{base_slug}-{article_id}.md"
         seen_names.add(filename)
 
-        content = (
-            f"# {title}\n\n"
-            f"Article URL: {article_url}\n\n"
-            f"{body_md}\n"
-        )
+        lines = [f"# {title}", "", f"Article URL: {article_url}"]
+        if updated_at:
+            lines.append(f"Updated At: {updated_at}")
+        lines.extend(["", body_md, ""])
+
         out_path = articles_dir / filename
-        out_path.write_text(content, encoding="utf-8")
+        out_path.write_text("\n".join(lines), encoding="utf-8")
         written.append(out_path)
 
     return written
 
 
-def wait_for_operation(client: genai.Client, op: Any, poll_interval: float = 2.0) -> Any:
+def wait_for_operation(
+    client: genai.Client, op: Any, poll_interval: float = 2.0
+) -> Any:
     while not getattr(op, "done", False):
         time.sleep(poll_interval)
         op = client.operations.get(op)
@@ -115,7 +118,9 @@ def load_state(state_path: Path) -> dict[str, Any]:
 def save_state(state_path: Path, state: dict[str, Any]) -> None:
     state_path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = state_path.with_suffix(".tmp")
-    tmp_path.write_text(json.dumps(state, indent=2, sort_keys=True), encoding="utf-8")
+    tmp_path.write_text(
+        json.dumps(state, indent=2, sort_keys=True), encoding="utf-8"
+    )
     tmp_path.replace(state_path)
 
 
@@ -123,25 +128,39 @@ def sync_to_file_search(
     client: genai.Client,
     store_name: str,
     articles_dir: Path,
+    state_path: Path,
     state: dict[str, Any],
     dry_run: bool = False,
-) -> tuple[int, int]:
+) -> tuple[int, int, int]:
     hashes: dict[str, str] = state.setdefault("hashes", {})
     md_files = sorted(articles_dir.glob("*.md"))
+    disk_names = {p.name for p in md_files}
 
-    uploaded = 0
+    # Prune deleted local articles from hash state so re-adding later counts as added
+    stale_keys = [name for name in hashes if name not in disk_names]
+    for name in stale_keys:
+        del hashes[name]
+
+    added = 0
+    updated = 0
     skipped = 0
 
     for md_file in md_files:
         digest = file_sha256(md_file)
-        if hashes.get(md_file.name) == digest:
+        prev_digest = hashes.get(md_file.name)
+
+        if prev_digest == digest:
             skipped += 1
             print(f"Skip unchanged: {md_file.name}")
             continue
 
         if dry_run:
-            print(f"[dry-run] Would upload: {md_file.name}")
-            uploaded += 1
+            if prev_digest is None:
+                added += 1
+                print(f"[dry-run] Would add: {md_file.name}")
+            else:
+                updated += 1
+                print(f"[dry-run] Would update: {md_file.name}")
             continue
 
         op = client.file_search_stores.upload_to_file_search_store(
@@ -152,10 +171,17 @@ def sync_to_file_search(
         wait_for_operation(client, op)
 
         hashes[md_file.name] = digest
-        uploaded += 1
-        print(f"Uploaded: {md_file.name}")
+        state["file_search_store"] = store_name
+        save_state(state_path, state)
 
-    return uploaded, skipped
+        if prev_digest is None:
+            added += 1
+            print(f"Added: {md_file.name}")
+        else:
+            updated += 1
+            print(f"Updated: {md_file.name}")
+
+    return added, updated, skipped
 
 
 def parse_args() -> argparse.Namespace:
@@ -191,7 +217,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Show which files would upload without mutating the store or state.json",
+        help="Show which files would be added/updated without mutating the store or state.json",
     )
     return parser.parse_args()
 
@@ -219,10 +245,11 @@ def main() -> None:
     state["file_search_store"] = store_name
     print(f"Using store: {store_name}")
 
-    uploaded, skipped = sync_to_file_search(
+    added, updated, skipped = sync_to_file_search(
         client=client,
         store_name=store_name,
         articles_dir=articles_dir,
+        state_path=state_path,
         state=state,
         dry_run=args.dry_run,
     )
@@ -230,7 +257,7 @@ def main() -> None:
     if not args.dry_run:
         save_state(state_path, state)
 
-    print(f"Sync complete: uploaded={uploaded}, skipped={skipped}")
+    print(f"Sync complete: added={added}, updated={updated}, skipped={skipped}")
 
 
 if __name__ == "__main__":
