@@ -3,3 +3,5 @@
 __pycache__/
 articles/
 *.pyc
+.venv-wsl/
+.venv*
