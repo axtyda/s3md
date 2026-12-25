@@ -1,11 +1,15 @@
-FROM python:3.11-slim
+# syntax=docker/dockerfile:1.7
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY scraper.py uploader.py main.py ./
+COPY main.py store_helper.py ./
+COPY articles/ ./articles/
 
-# Runs once and exits 0
-CMD ["python", "main.py"]
+ENTRYPOINT ["python", "main.py"]

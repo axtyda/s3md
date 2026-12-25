@@ -1,0 +1,9 @@
+.venv*
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.sample
+.git/
+state.json
+sanity_check.txt
