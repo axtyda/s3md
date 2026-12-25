@@ -1,0 +1,82 @@
+2026-12-25T16:05:23.588Z [inf] Mounting volume on: /var/lib/containers/railwayapp/bind-mounts/2a0155cc-ff9b-4944-84e8-bbf9f5ee544a/vol_w4g30cyr61p0kf21
+2026-12-25T16:05:23.588Z [inf] Starting Container
+2026-12-25T16:05:24.566Z [inf] Fetching up to 35 articles from Zendesk...
+2026-12-25T16:05:25.445Z [inf] Wrote 35 Markdown files to articles/
+2026-12-25T16:05:25.707Z [inf] Using store: fileSearchStores/optibotkb-l9vmtfx1ayx2
+2026-12-25T16:05:31.041Z [inf] Added: ai-tools-in-optisigns-optibot-ai-designer-optidev-and-the-ai-connector.md
+2026-12-25T16:05:36.184Z [inf] Added: billing-purchase-orders-invoices-and-tax-exemption.md
+2026-12-25T16:05:41.843Z [inf] Added: broadcast-send-scheduled-snapshots-of-your-dashboards.md
+2026-12-25T16:05:47.354Z [inf] Added: chromeos-pwa-instructions.md
+2026-12-25T16:05:52.405Z [inf] Added: connect-chatgpt-claude-and-grok-to-optisigns-digital-signage-with-ai-connector.md
+2026-12-25T16:05:58.414Z [inf] Added: connect-cisco-webex-rooms-to-optisigns-digital-signage.md
+2026-12-25T16:06:03.186Z [inf] Added: connect-google-meet-hardware-to-optisigns-digital-signage.md
+2026-12-25T16:06:08.980Z [inf] Added: connect-microsoft-teams-rooms-to-optisigns-digital-signage.md
+2026-12-25T16:06:14.553Z [inf] Added: connect-sharepoint-news-to-optisigns-digital-signage.md
+2026-12-25T16:06:21.319Z [inf] Added: connect-zoom-rooms-to-optisigns-digital-signage.md
+2026-12-25T16:06:26.751Z [inf] Added: device-management-and-mass-provisioning.md
+2026-12-25T16:06:32.106Z [inf] Added: how-to-display-a-snowflake-dashboard-with-optisigns.md
+2026-12-25T16:06:37.737Z [inf] Added: how-to-display-databricks-dashboards-on-optisigns.md
+2026-12-25T16:06:43.486Z [inf] Added: how-to-display-datadog-dashboards-on-optisigns.md
+2026-12-25T16:06:48.665Z [inf] Added: how-to-display-grafana-dashboards-on-optisigns.md
+2026-12-25T16:06:54.336Z [inf] Added: how-to-display-salesforce-dashboards-and-reports-on-optisigns.md
+2026-12-25T16:07:00.595Z [inf] Added: how-to-get-a-microsoft-teams-webhook-url-for-optisigns-broadcast.md
+2026-12-25T16:07:05.665Z [inf] Added: how-to-use-the-25live-app.md
+2026-12-25T16:07:11.124Z [inf] Added: how-to-use-the-air-quality-index-app.md
+2026-12-25T16:07:16.406Z [inf] Added: how-to-use-the-eventbrite-events-app.md
+2026-12-25T16:07:21.801Z [inf] Added: how-to-use-the-google-ads-dashboard-app.md
+2026-12-25T16:07:27.768Z [inf] Added: how-to-use-the-weather-radar-app.md
+2026-12-25T16:07:32.562Z [inf] Added: how-to-use-trash-to-restore-deleted-content.md
+2026-12-25T16:07:38.249Z [inf] Added: inbound-webhook-datasources-in-designer.md
+2026-12-25T16:07:43.493Z [inf] Added: optidev-add-on-free-trial-and-pricing.md
+2026-12-25T16:07:48.200Z [inf] Added: optisigns-digital-signage-app-for-zoom-adding-using-and-removing-the-app.md
+2026-12-25T16:07:53.662Z [inf] Added: optisigns-meeting-viewer-for-zoom.md
+2026-12-25T16:07:58.729Z [inf] Added: refer-earn-optisigns-referral-program.md
+2026-12-25T16:08:04.526Z [inf] Added: room-integrations-turn-your-meeting-rooms-into-digital-signage.md
+2026-12-25T16:08:09.822Z [inf] Added: the-new-designer-complete-feature-guide.md
+2026-12-25T16:08:15.088Z [inf] Added: using-the-flight-schedule-app.md
+2026-12-25T16:08:20.567Z [inf] Added: using-the-japan-earthquake-app.md
+2026-12-25T16:08:25.893Z [inf] Added: using-the-japan-transit-app.md
+2026-12-25T16:08:30.977Z [inf] Added: using-the-x-social-app-add-on.md
+2026-12-25T16:08:36.476Z [inf] Added: what-access-does-optisigns-have-to-my-account-and-devices.md
+2026-12-25T16:08:36.476Z [inf] Sync complete: added=35, updated=0, skipped=0
+2026-12-25T16:11:18.404Z [inf] Mounting volume on: /var/lib/containers/railwayapp/bind-mounts/2a0155cc-ff9b-4944-84e8-bbf9f5ee544a/vol_w4g30cyr61p0kf21
+2026-12-25T16:11:19.453Z [inf] Starting Container
+2026-12-25T16:11:28.427Z [inf] Fetching up to 35 articles from Zendesk...
+2026-12-25T16:11:28.427Z [inf] Wrote 35 Markdown files to articles/
+2026-12-25T16:11:28.427Z [inf] Using store: fileSearchStores/optibotkb-l9vmtfx1ayx2
+2026-12-25T16:11:28.427Z [inf] Skip unchanged: ai-tools-in-optisigns-optibot-ai-designer-optidev-and-the-ai-connector.md
+2026-12-25T16:11:28.427Z [inf] Skip unchanged: billing-purchase-orders-invoices-and-tax-exemption.md
+2026-12-25T16:11:28.427Z [inf] Skip unchanged: broadcast-send-scheduled-snapshots-of-your-dashboards.md
+2026-12-25T16:11:28.427Z [inf] Skip unchanged: chromeos-pwa-instructions.md
+2026-12-25T16:11:28.427Z [inf] Skip unchanged: connect-chatgpt-claude-and-grok-to-optisigns-digital-signage-with-ai-connector.md
+2026-12-25T16:11:28.427Z [inf] Skip unchanged: connect-cisco-webex-rooms-to-optisigns-digital-signage.md
+2026-12-25T16:11:28.427Z [inf] Skip unchanged: connect-google-meet-hardware-to-optisigns-digital-signage.md
+2026-12-25T16:11:28.427Z [inf] Skip unchanged: connect-microsoft-teams-rooms-to-optisigns-digital-signage.md
+2026-12-25T16:11:28.427Z [inf] Skip unchanged: connect-sharepoint-news-to-optisigns-digital-signage.md
+2026-12-25T16:11:28.427Z [inf] Skip unchanged: connect-zoom-rooms-to-optisigns-digital-signage.md
+2026-12-25T16:11:28.427Z [inf] Skip unchanged: device-management-and-mass-provisioning.md
+2026-12-25T16:11:28.427Z [inf] Skip unchanged: how-to-display-a-snowflake-dashboard-with-optisigns.md
+2026-12-25T16:11:28.427Z [inf] Skip unchanged: how-to-display-databricks-dashboards-on-optisigns.md
+2026-12-25T16:11:28.427Z [inf] Skip unchanged: how-to-display-datadog-dashboards-on-optisigns.md
+2026-12-25T16:11:28.427Z [inf] Skip unchanged: how-to-display-grafana-dashboards-on-optisigns.md
+2026-12-25T16:11:28.427Z [inf] Skip unchanged: how-to-display-salesforce-dashboards-and-reports-on-optisigns.md
+2026-12-25T16:11:28.430Z [inf] Skip unchanged: how-to-get-a-microsoft-teams-webhook-url-for-optisigns-broadcast.md
+2026-12-25T16:11:28.430Z [inf] Skip unchanged: how-to-use-the-25live-app.md
+2026-12-25T16:11:28.430Z [inf] Skip unchanged: how-to-use-the-air-quality-index-app.md
+2026-12-25T16:11:28.430Z [inf] Skip unchanged: how-to-use-the-eventbrite-events-app.md
+2026-12-25T16:11:28.430Z [inf] Skip unchanged: how-to-use-the-google-ads-dashboard-app.md
+2026-12-25T16:11:28.430Z [inf] Skip unchanged: how-to-use-the-weather-radar-app.md
+2026-12-25T16:11:28.430Z [inf] Skip unchanged: how-to-use-trash-to-restore-deleted-content.md
+2026-12-25T16:11:28.430Z [inf] Skip unchanged: inbound-webhook-datasources-in-designer.md
+2026-12-25T16:11:28.430Z [inf] Skip unchanged: optidev-add-on-free-trial-and-pricing.md
+2026-12-25T16:11:28.430Z [inf] Skip unchanged: optisigns-digital-signage-app-for-zoom-adding-using-and-removing-the-app.md
+2026-12-25T16:11:28.430Z [inf] Skip unchanged: optisigns-meeting-viewer-for-zoom.md
+2026-12-25T16:11:28.430Z [inf] Skip unchanged: refer-earn-optisigns-referral-program.md
+2026-12-25T16:11:28.430Z [inf] Skip unchanged: room-integrations-turn-your-meeting-rooms-into-digital-signage.md
+2026-12-25T16:11:28.430Z [inf] Skip unchanged: the-new-designer-complete-feature-guide.md
+2026-12-25T16:11:28.430Z [inf] Skip unchanged: using-the-flight-schedule-app.md
+2026-12-25T16:11:28.430Z [inf] Skip unchanged: using-the-japan-earthquake-app.md
+2026-12-25T16:11:28.430Z [inf] Skip unchanged: using-the-japan-transit-app.md
+2026-12-25T16:11:28.430Z [inf] Skip unchanged: using-the-x-social-app-add-on.md
+2026-12-25T16:11:28.430Z [inf] Skip unchanged: what-access-does-optisigns-have-to-my-account-and-devices.md
+2026-12-25T16:11:28.430Z [inf] Sync complete: added=0, updated=0, skipped=35
