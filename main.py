@@ -201,8 +201,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--max-articles",
         type=int,
-        default=int(os.environ.get("MAX_ARTICLES", "100")),
-        help="Maximum articles to scrape per run (default: 100)",
+        default=int(os.environ.get("MAX_ARTICLES", "35")),
+        help="Maximum articles to scrape per run (default: 35)",
     )
     parser.add_argument(
         "--zendesk-url",
