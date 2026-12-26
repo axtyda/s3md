@@ -10,7 +10,7 @@
   ```env
    API_KEY=your_gemini_api_key
    MAX_ARTICLES=35
-   FILE_SEARCH_STORE_DISPLAY_NAME=optibot-kb
+   GEMINI_MODEL=gemini-3.5-flash-lite
   ```
 
 ## Running Locally
@@ -21,6 +21,8 @@ python main.py --skip-scrape   # Sync existing Markdown files
 python main.py --dry-run       # Preview changes without uploading
 python ask_cli.py              # Query the knowledge base
 ```
+
+
 
 ## Docker
 
@@ -33,15 +35,17 @@ Runs `main.py` once and exits upon completion.
 
 ## Railway Scheduled Job
 
-- **Schedule:** Daily at 02:00 UTC (`0 2 * * `*).
+- **Schedule:** Daily at 02:00 UTC (`0 2 `* * *).
 - **Sync:** Compares SHA-256 hashes in `state.json` (persistent volume at `/app/data/state.json`) and uploads only new or updated articles.
 - **Logs:** [logs.1798215045267.log](docs/logs.1798215045267.log) (exported manually, as Railway does not provide a direct public link to deployment logs).
+
+
 
 ## Sample Assistant Output
 
 ![OptiBot Assistant Screenshot](docs/assistant-screenshot.png)
 
-> **Note:** Unlike OpenAI's Vector Store Playground, Gemini AI Studio has no native UI for File Search stores, hence the custom `ask_cli.py`.
+> **Note:** Unlike OpenAI's Vector Store Playground, Google AI Studio has no native UI for File Search stores, hence the custom `ask_cli.py`.
 
 
 
