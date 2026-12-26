@@ -5,3 +5,5 @@ articles/
 *.pyc
 .venv-wsl/
 .venv*
+.vscode/
+.state.json
